@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleep Cycle Smart Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <header class="top-bar">
+            <div class="time" id="clock">--:--</div>
+            <div class="logo">Sleep Tracker</div>
+            <div class="controls">
+                <span id="clear-data" style="cursor:pointer; font-size:0.8rem; color:rgb(20, 61, 197);">Reset Data</span>
+                <button class="toggle-mode" onclick="toggleTheme()">🌙</button>
+            </div>
+        </header>
+
+        <nav class="nav-bar">
+            <div class="dropdown">Dashboard ▾</div>
+           <div class="search-box">
+    <input type="text" id="search-input" placeholder="Search logs (e.g., 2/10)...">
+</div>
+            <div class="nav-pills">
+                <button class="active">Tracking</button>
+                <button onclick="alert('Alarm Set for 7:00 AM')">Smart Alarm</button>
+                <button onclick="alert('Diary Feature Coming Soon')">Sleep Diary</button>
+            </div>
+        </nav>
+
+        <main class="grid-layout">
+            
+            <div class="card hero-card" id="hero-card">
+                <div class="hero-text">
+                    <h1 id="status-text">Personal sleep <br> tracking.</h1>
+                    <p id="sub-text">Achieve better sleep patterns. Press start to track.</p>
+                </div>
+                
+                <div class="timer-display" id="timer-display" style="display: none;">
+                    00:00:00
+                </div>
+
+                <div class="hero-footer">
+                    <div class="device-status">
+                        <span class="dot"></span> Device Connected
+                    </div>
+                    <button class="action-btn" id="track-btn" onclick="toggleSleepTracking()">
+                        ▶ Start Sleep
+                    </button>
+                </div>
+            </div>
+
+            <div class="card stats-card">
+                <div class="card-top">
+                    <div class="card-label">Last Session Quality</div>
+                    <button class="menu-dots">•••</button>
+                </div>
+                <div class="circular-chart" id="quality-circle">
+                    <div class="circle-inner">
+                        <span class="percentage" id="quality-score">--%</span>
+                        <span class="sub-text">Sleep Score</span>
+                    </div>
+                </div>
+                <div class="stats-info">
+                    <p>Based on duration</p>
+                </div>
+            </div>
+
+            <div class="card history-card">
+                <div class="card-header">
+                    <h3>Recent Logs</h3>
+                    <div class="icon-circle">📜</div>
+                </div>
+                <ul id="sleep-log-list">
+                    <li class="empty-msg">No logs yet.</li>
+                </ul>
+            </div>
+
+            <div class="card emdr-card" onclick="startBreathing()">
+                <h3>Relax Mode</h3>
+                <p>Click here to start a 5-second breathing guide.</p>
+                <div class="breathing-circle" id="breath-circle"></div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

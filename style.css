@@ -1,0 +1,186 @@
+:root {
+    --bg-color: #aaaa91;
+    --card-bg: #f7f7f7;
+    --text-main: #1a1a1a;
+    --text-sub: #666666;
+    --accent: #1a1a1a;
+    /* Maine highlight color ko thoda transparent kiya hai taaki background feel ho */
+    --highlight: rgba(255, 255, 255, 0.85); 
+}
+
+/* Dark Mode Variables */
+body.dark-mode {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-main: #ffffff;
+    --text-sub: #a0a0a0;
+    --accent: #ffffff;
+    --highlight: rgba(30, 30, 30, 0.9); /* Dark mode mein thoda transparent black */
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Inter', sans-serif; 
+    transition: background 0.3s, color 0.3s; 
+}
+
+/* --- YAHAN CHANGE KIYA HAI (BACKGROUND IMAGE) --- */
+body {
+    /* Purana color hata diya, ab image laga di hai */
+    background-image: url('https://images.unsplash.com/photo-1470813740244-df37b8c1edcb?q=80&w=2071&auto=format&fit=crop');
+    
+    background-size: cover;       /* Image puri screen fit karegi */
+    background-position: center;  /* Image beech mein rahegi */
+    background-attachment: fixed; /* Scroll karne par image hilegi nahi */
+    background-repeat: no-repeat; /* Image repeat nahi hogi */
+
+    /* Layout settings same rahengi */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+/* ------------------------------------------------ */
+
+.dashboard-container {
+    background-color: var(--highlight);
+    width: 100%;
+    max-width: 1200px;
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2); /* Shadow thodi dark ki hai */
+    backdrop-filter: blur(10px); /* Piche ka background thoda dhundhla dikhega (Glass effect) */
+}
+
+/* Header */
+.top-bar { display: flex; justify-content: space-between; margin-bottom: 20px; color: var(--text-main); }
+.time { font-size: 1.5rem; font-weight: 300; }
+.logo { font-weight: 600; font-size: 1.2rem; }
+.toggle-mode { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+
+/* Nav */
+.nav-bar { display: flex; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; }
+.dropdown, .search-box input, .nav-pills button {
+    background: var(--card-bg);
+    color: var(--text-main);
+    padding: 12px 20px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+.search-box { flex-grow: 1; }
+.search-box input { width: 100%; outline: none; }
+.nav-pills button.active { background: var(--text-main); color: var(--card-bg); }
+
+/* Grid */
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-rows: 280px 220px;
+    gap: 20px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 25px;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+    color: var(--text-main);
+}
+
+/* Hero Card */
+.hero-card {
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.hero-card h1 { font-size: 3rem; line-height: 1.1; margin-bottom: 10px; }
+.timer-display { font-size: 4rem; font-weight: 300; margin: 20px 0; font-variant-numeric: tabular-nums; }
+.action-btn {
+    background: var(--accent);
+    color: var(--card-bg);
+    padding: 15px 30px;
+    border-radius: 50px;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+}
+.hero-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.dot { height: 8px; width: 8px; background-color: #4CAF50; border-radius: 50%; display: inline-block; }
+
+/* Stats Card */
+.stats-card {
+    grid-column: 2 / 4;
+    grid-row: 1 / 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #dcdcdc, #e8e8e8);
+}
+body.dark-mode .stats-card { background: linear-gradient(135deg, #2a2a2a, #333); }
+
+.circular-chart {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: conic-gradient(var(--text-main) 0%, transparent 0%); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+    transition: background 1s ease;
+}
+.circle-inner {
+    width: 120px;
+    height: 120px;
+    background: var(--card-bg);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* History Card */
+.history-card {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+    overflow-y: auto;
+}
+.history-card ul { list-style: none; margin-top: 10px; font-size: 0.9rem; }
+.history-card li { padding: 8px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;}
+
+/* EMDR / Relax Card */
+.emdr-card {
+    grid-column: 3 / 4;
+    grid-row: 2 / 3;
+    background: #f0ebe6;
+    cursor: pointer;
+}
+body.dark-mode .emdr-card { background: #3d342b; }
+
+.breathing-circle {
+    width: 50px; height: 50px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 50%;
+    margin-top: 20px;
+    transition: transform 2.5s ease-in-out;
+}
+.breathing-active { transform: scale(2.5); background: rgba(0,0,0,0.2); }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .grid-layout { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .hero-card { grid-column: 1 / -1; }
+    .stats-card { grid-column: 1 / -1; }
+    .history-card, .emdr-card { grid-column: auto; }
+}
